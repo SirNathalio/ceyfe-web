@@ -1,0 +1,1017 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEYFE - Carreras</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo blanco sin fondo.png">
+    <!-- Incluir Tailwind CSS desde CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importar la fuente Montserrat desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Incluir Font Awesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Definición de la fuente "Boven 1 Regular" */
+        @font-face {
+            font-family: 'Boven 1 Regular';
+            src: url('fonts/Boven1-Regular.woff2') format('woff2'),
+                 url('fonts/Boven1-Regular.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Estilos base para las secciones Parallax */
+        .parallax-section {
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 50vh; /* Altura ajustada para subpáginas */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            background-attachment: fixed;
+        }
+
+        /* Capa oscura sobre las imágenes/videos para mejor legibilidad del texto */
+        .parallax-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        /* Contenido dentro de la sección Parallax (texto) */
+        .parallax-section .content {
+            position: relative;
+            z-index: 2;
+            padding: 1rem;
+        }
+
+        /* Imágenes de fondo específicas */
+        #carreras-hero {
+            background-image: url('carreras.png'); /* Actualizado a carreras.png */
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+        /* Clase CSS para aplicar la fuente Montserrat */
+        .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Nueva clase para aplicar la fuente Boven 1 Regular */
+        .font-boven {
+            font-family: 'Boven 1 Regular', sans-serif;
+        }
+
+        /* Estilos para el menú de hamburguesa */
+        #mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%; /* Inicialmente fuera de la pantalla */
+            width: 75%; /* Ancho del menú desplegado */
+            height: 100%;
+            background-color: #d70201; /* Fondo rojo del header */
+            transition: right 0.3s ease-in-out;
+            z-index: 60; /* Por encima del header fijo */
+            display: flex;
+            flex-direction: column;
+            padding-top: 4rem; /* Espacio para el logo en el header */
+            box-shadow: -4px 0 10px rgba(0,0,0,0.3);
+        }
+
+        #mobile-menu.open {
+            right: 0; /* Deslizar hacia la pantalla */
+        }
+
+        #mobile-menu ul {
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        #mobile-menu ul li {
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        #mobile-menu ul li a {
+            display: block;
+            padding: 0.5rem 1rem;
+            font-size: 1.25rem; /* text-xl */
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.2); /* Separador */
+        }
+
+        #mobile-menu ul li:last-child a {
+            border-bottom: none;
+        }
+
+        #mobile-menu .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 70;
+        }
+
+        /* Estilos para el botón de volver */
+        #back-button {
+            position: fixed;
+            bottom: 1.5rem; /* Posicionar desde abajo */
+            left: 1.5rem;
+            background-color: rgba(0, 0, 0, 0.3); /* Fondo sutil */
+            color: white;
+            width: 44px; /* Tamaño del botón */
+            height: 44px;
+            border-radius: 9999px; /* Redondo */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem; /* Tamaño del ícono */
+            cursor: pointer;
+            z-index: 55; /* Por encima del footer, pero debajo del menú móvil */
+            transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        #back-button:hover {
+            background-color: rgba(0, 0, 0, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Estilos para el título del hero section de Carreras */
+        #carreras-hero .content h2 {
+            transition: color 0.3s ease-in-out; /* Transición suave para el cambio de color */
+        }
+
+        #carreras-hero .content h2:hover,
+        #carreras-hero .content h2:active {
+            color: #d70201; /* Color rojo al pasar el mouse o hacer clic */
+        }
+
+        /* Estilos para el título principal de CARRERAS DE GRADO */
+        .main-career-title {
+            cursor: pointer;
+            transition: color 0.3s ease-in-out;
+            color: #1f2937; /* text-gray-900 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .main-career-title:hover {
+            color: #d70201; /* Rojo al pasar el mouse */
+        }
+        .main-career-title i {
+            margin-left: 0.5rem;
+            transition: transform 0.3s ease-in-out;
+        }
+        .main-career-title.open i {
+            transform: rotate(180deg);
+        }
+
+        /* Estilos para las tarjetas de carrera individuales */
+        .carrera-card {
+            background-color: #f9fafb; /* bg-gray-50 */
+            padding: 1.5rem; /* p-6 */
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); /* shadow */
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .carrera-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .carrera-card h4 {
+            font-weight: bold; /* font-bold */
+            font-size: 1.5rem; /* text-2xl */
+            color: #9ca3af; /* Color gris claro por defecto */
+            margin-bottom: 0.5rem; /* mb-2 */
+            transition: color 0.3s ease-in-out;
+        }
+        .carrera-card h4:hover,
+        .carrera-card h4:active {
+            color: #d70201; /* Color rojo al pasar el mouse o hacer clic */
+        }
+
+        /* Estilos para el modal de descripción de la carrera */
+        .carrera-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7); /* Fondo oscuro semi-transparente */
+            display: flex;
+            justify-content: flex-end; /* Alinea el contenido a la derecha */
+            align-items: flex-start; /* Alinea el contenido arriba */
+            z-index: 100; /* Por encima de todo */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+
+        .carrera-modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .carrera-modal-content {
+            background-color: white;
+            width: 90%; /* Ancho en móviles */
+            max-width: 600px; /* Ancho máximo en escritorio */
+            height: 100%; /* Ocupa toda la altura */
+            transform: translateX(100%); /* Inicialmente fuera de la pantalla a la derecha */
+            transition: transform 0.3s ease-in-out;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            overflow-y: auto; /* Permite scroll si el contenido es largo */
+        }
+
+        .carrera-modal-overlay.open .carrera-modal-content {
+            transform: translateX(0); /* Se desliza hacia la pantalla */
+        }
+
+        .carrera-modal-content h4 {
+            color: #d70201; /* Título de la carrera en rojo */
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .carrera-modal-content p {
+            color: #737883; /* Texto gris oscuro */
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .carrera-modal-content p strong {
+            color: #5d6470; /* Color más oscuro para strong */
+        }
+        .carrera-modal-content ul {
+            list-style-type: disc;
+            margin-left: 1.25rem;
+            margin-bottom: 1rem;
+            color: #737883;
+        }
+        .carrera-modal-content ul li {
+            margin-bottom: 0.5rem;
+        }
+
+
+        .carrera-modal-close-btn {
+            position: sticky; /* Sticky para que el botón de cierre se quede visible al hacer scroll */
+            top: 1rem;
+            left: 1rem;
+            background: none;
+            border: none;
+            color: #d70201; /* Color rojo para el ícono de cierre */
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 101; /* Por encima del contenido del modal */
+            padding: 0.5rem;
+        }
+        
+        /* Estilos para el nuevo botón flotante Ceyfe-Online */
+        .ceyfe-online-button {
+            position: fixed;
+            top: 100px; /* Debajo del header */
+            right: 1rem; /* 16px desde la derecha */
+            z-index: 40; /* Debajo del header (z-50) pero encima de otro contenido */
+            background-color: #d70201; /* Mismo color rojo del header */
+            color: white;
+            padding: 0.5rem 1rem; /* 8px vertical, 16px horizontal */
+            border-radius: 0.5rem; /* Bordes redondeados */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
+        }
+
+        .ceyfe-online-button:hover {
+            transform: scale(1.05);
+            background-color: #b80000; /* Un rojo un poco más oscuro al pasar el mouse */
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen font-sans antialiased">
+    <!-- Header (idéntico en todas las páginas) -->
+    <header class="fixed top-0 w-full z-50 bg-[#d70201] p-4 shadow-lg text-center">
+        <div class="container mx-auto flex items-center justify-between md:flex-row">
+            <img src="logo blanco sin fondo.png" alt="CEYFE Logo" class="h-16 w-auto">
+            
+            <!-- Botón de hamburguesa para móviles -->
+            <button id="hamburger-btn" class="text-white text-3xl md:hidden focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Navegación para escritorio -->
+            <nav class="hidden md:flex">
+                <ul class="flex space-x-6 text-lg">
+                    <li><a href="index.html" class="transition duration-300 text-white hover:text-black">INICIO</a></li>
+                    <li><a href="institucional.html" class="transition duration-300 text-white hover:text-black">INSTITUCIONAL</a></li>
+                    <li><a href="carreras.html" class="transition duration-300 text-white hover:text-black">CARRERAS</a></li>
+                    <li><a href="cursos.html" class="transition duration-300 text-white hover:text-black">CURSOS</a></li>
+                    <li><a href="sedes.html" class="transition duration-300 text-white hover:text-black">SEDES</a></li>
+                    <li><a href="nosotros.html" class="transition duration-300 text-white hover:text-black">NOSOTROS</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Menú de hamburguesa (oculto por defecto en escritorio) -->
+    <div id="mobile-menu" class="md:hidden">
+        <button class="close-btn" id="close-menu-btn"><i class="fas fa-times"></i></button>
+        <nav>
+            <ul>
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="institucional.html">INSTITUCIONAL</a></li>
+                <li><a href="carreras.html">CARRERAS</a></li>
+                <li><a href="cursos.html">CURSOS</a></li>
+                <li><a href="sedes.html">SEDES</a></li>
+                <li><a href="nosotros.html">NOSOTROS</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content (Contenido específico para Carreras) -->
+    <main class="flex-grow pt-20"> <!-- pt-20 para compensar el header fijo -->
+        <!-- Botón de volver - POSICIONADO ABAJO -->
+        <button id="back-button" aria-label="Volver a la página anterior">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+
+        <section id="carreras-hero" class="parallax-section">
+            <div class="content">
+                <h2 class="text-5xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Explora Nuestras Carreras</h2>
+                <p class="text-xl md:text-2xl max-w-3xl mx-auto drop-shadow-md">Opciones académicas para tu futuro profesional.</p>
+            </div>
+        </section>
+
+        <section class="bg-white p-12 md:p-16 rounded-lg shadow-xl mb-8 container mx-auto mt-8">
+            <h3 id="main-carreras-grado-title" class="text-4xl font-bold text-gray-800 mb-6 text-center main-career-title">
+                CARRERAS DE GRADO <i class="fas fa-chevron-down text-2xl"></i>
+            </h3>
+            <div id="carreras-grado-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-lg text-gray-700 leading-relaxed hidden">
+                <!-- Carrera: Abogacía -->
+                <div class="carrera-card" data-carrera-id="abogacia">
+                    <h4>Abogacía</h4>
+                </div>
+                <!-- Carrera: Contador Público -->
+                <div class="carrera-card" data-carrera-id="contadorpublico">
+                    <h4>Contador Público</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Economía -->
+                <div class="carrera-card" data-carrera-id="economia">
+                    <h4>Licenciatura en Economía</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Administración Agropecuaria -->
+                <div class="carrera-card" data-carrera-id="administracionagropecuaria">
+                    <h4>Licenciatura en Administración Agropecuaria</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Administración de Empresas -->
+                <div class="carrera-card" data-carrera-id="administracionempresas">
+                    <h4>Licenciatura en Administración de Empresas</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Comercialización -->
+                <div class="carrera-card" data-carrera-id="comercializacion">
+                    <h4>Licenciatura en Comercialización</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Higiene y Seguridad en el Trabajo -->
+                <div class="carrera-card" data-carrera-id="higieneyseguridad">
+                    <h4>Licenciatura en Higiene y Seguridad en el Trabajo</h4>
+                </div>
+                <!-- Carrera: Escribanía -->
+                <div class="carrera-card" data-carrera-id="escribania">
+                    <h4>Escribanía</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Ciencia de Datos -->
+                <div class="carrera-card" data-carrera-id="cienciadedatos">
+                    <h4>Licenciatura en Ciencia de Datos</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Comercio Internacional -->
+                <div class="carrera-card" data-carrera-id="comerciointernacional">
+                    <h4>Licenciatura en Comercio Internacional</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Administración de Negocios Digitales -->
+                <div class="carrera-card" data-carrera-id="negociosdigitales">
+                    <h4>Licenciatura en Administración de Negocios Digitales</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Criminología -->
+                <div class="carrera-card" data-carrera-id="criminologia">
+                    <h4>Licenciatura en Criminología</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Gestión Eficiente de la Energía -->
+                <div class="carrera-card" data-carrera-id="gestionenergia">
+                    <h4>Licenciatura en Gestión Eficiente de la Energía</h4>
+                </div>
+                <!-- Carrera: Licenciatura Recursos Humanos -->
+                <div class="carrera-card" data-carrera-id="recursoshumanos">
+                    <h4>Licenciatura Recursos Humanos</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Relaciones Internacionales -->
+                <div class="carrera-card" data-carrera-id="relacionesinternacionales">
+                    <h4>Licenciatura en Relaciones Internacionales</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Relaciones Públicas e Institucionales -->
+                <div class="carrera-card" data-carrera-id="relacionespublicas">
+                    <h4>Licenciatura en Relaciones Públicas e Institucionales</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Turismo -->
+                <div class="carrera-card" data-carrera-id="turismo">
+                    <h4>Licenciatura en Turismo</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nueva sección para CARRERAS PREGRADO -->
+        <section class="bg-white p-12 md:p-16 rounded-lg shadow-xl mb-8 container mx-auto mt-8">
+            <h3 id="main-carreras-pregrado-title" class="text-4xl font-bold text-gray-800 mb-6 text-center main-career-title">
+                CARRERAS PREGRADO <i class="fas fa-chevron-down text-2xl"></i>
+            </h3>
+            <div id="carreras-pregrado-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-lg text-gray-700 leading-relaxed hidden">
+                <!-- Carrera: Corredor Inmobiliario y Martillero Público -->
+                <div class="carrera-card" data-carrera-id="corredorinmobiliario">
+                    <h4>Corredor Inmobiliario y Martillero Público</h4>
+                </div>
+                <!-- Carrera: Procuración -->
+                <div class="carrera-card" data-carrera-id="procuracion">
+                    <h4>Procuración</h4>
+                </div>
+                <!-- Carrera: Tecnicatura Universitaria en Higiene y Seguridad en el Trabajo -->
+                <div class="carrera-card" data-carrera-id="tecnicaturahigieneyseguridad">
+                    <h4>Tecnicatura Universitaria en Higiene y Seguridad en el Trabajo</h4>
+                </div>
+                <!-- Carrera: Guía Universitario en Turismo -->
+                <div class="carrera-card" data-carrera-id="guiaturismo">
+                    <h4>Guía Universitario en Turismo</h4>
+                </div>
+                <!-- Carrera: Tecnicatura Universitaria en Gestión de Bancos, Empresas Financieras y de Seguros -->
+                <div class="carrera-card" data-carrera-id="gestionbancos">
+                    <h4>Tecnicatura Universitaria en Gestión de Bancos, Empresas Financieras y de Seguros</h4>
+                </div>
+                <!-- Carrera: Tecnicatura Universitaria en Gestión de Calidad -->
+                <div class="carrera-card" data-carrera-id="gestioncalidad">
+                    <h4>Tecnicatura Universitaria en Gestión de Calidad</h4>
+                </div>
+                <!-- Carrera: Tecnicatura en Operaciones Mineras e Industriales -->
+                <div class="carrera-card" data-carrera-id="operacionesmineras">
+                    <h4>Tecnicatura en Operaciones Mineras e Industriales</h4>
+                </div>
+                <!-- Carrera: Tecnicatura Universitaria en Organización y Dirección de Eventos y Ceremonial -->
+                <div class="carrera-card" data-carrera-id="eventosceremonial">
+                    <h4>Tecnicatura Universitaria en Organización y Dirección de Eventos y Ceremonial</h4>
+                </div>
+                <!-- Carrera: Tecnicatura Universitaria en Secretariado Ejecutivo -->
+                <div class="carrera-card" data-carrera-id="secretariadoejecutivo">
+                    <h4>Tecnicatura Universitaria en Secretariado Ejecutivo</h4>
+                </div>
+                <!-- Carrera: Tecnicatura Universitaria en Seguridad Informática -->
+                <div class="carrera-card" data-carrera-id="seguridadinformatica">
+                    <h4>Tecnicatura Universitaria en Seguridad Informática</h4>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white p-12 md:p-16 rounded-lg shadow-xl mb-8 container mx-auto mt-8">
+            <h3 id="main-carreras-ccc-title" class="text-4xl font-bold text-gray-800 mb-6 text-center main-career-title">
+                CARRERAS DE COMPLEMENTACIÓN CURRICULAR (CCC) <i class="fas fa-chevron-down text-2xl"></i>
+            </h3>
+            <div id="carreras-ccc-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-lg text-gray-700 leading-relaxed hidden">
+                <!-- Carrera: Profesorado Universitario para Profesionales (CCC) -->
+                <div class="carrera-card" data-carrera-id="profesoradouniversitario">
+                    <h4>Profesorado Universitario para Profesionales (CCC)</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Administración y Gestión de las Universidades (CCC) -->
+                <div class="carrera-card" data-carrera-id="administracionuniversidades">
+                    <h4>Licenciatura en Administración y Gestión de las Universidades (CCC)</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Criminología (CCC) -->
+                <div class="carrera-card" data-carrera-id="criminologia-ccc">
+                    <h4>Licenciatura en Criminología (CCC)</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Entrenamiento Deportivo (CCC) -->
+                <div class="carrera-card" data-carrera-id="entrenamientodeportivo">
+                    <h4>Licenciatura en Entrenamiento Deportivo (CCC)</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Lenguajes Expresivos (CCC) -->
+                <div class="carrera-card" data-carrera-id="lenguajesexpresivos">
+                    <h4>Licenciatura en Lenguajes Expresivos (CCC)</h4>
+                </div>
+                <!-- Carrera: Licenciatura en Seguridad (CCC) -->
+                <div class="carrera-card" data-carrera-id="seguridad-ccc">
+                    <h4>Licenciatura en Seguridad (CCC)</h4>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (idéntico) -->
+    <footer class="bg-[#d70201] text-white py-8 shadow-inner">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between">
+            <!-- Sección Izquierda: Redes Sociales y Correo -->
+            <div class="flex flex-col items-center md:items-start mb-4 md:mb-0">
+                <h4 class="text-xs font-light uppercase tracking-wider mb-2">Siguenos y Contactanos</h4>
+                <div class="flex flex-row items-center space-x-4">
+                    <a href="https://www.instagram.com/ceyfesederiotercero?igsh=MXduOG5pd3FvNTQwMw==" target="_blank" aria-label="Instagram de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="https://www.facebook.com/share/1SRPnYc8SS/?mibextid=wwXIfr" target="_blank" aria-label="Facebook de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fab fa-facebook-f text-2xl"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@institucionalesceyfe" target="_blank" aria-label="YouTube de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fab fa-youtube text-2xl"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@ceyfe_ok" target="_blank" aria-label="TikTok de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fab fa-tiktok text-2xl"></i>
+                    </a>
+                    <a href="mailto:info@ceyfe.com.ar" aria-label="Correo electrónico de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sección Central: Logo del Header y Copyright -->
+            <div class="flex flex-col items-center mb-4 md:mb-0">
+                <img src="logo blanco sin fondo.png" alt="CEYFE Logo Footer" class="h-16 w-auto mx-auto mb-2">
+                <p class="text-sm text-center">&copy; 2025 CEYFE. Todos los derechos reservados.</p>
+            </div>
+
+            <!-- Sección Derecha: Información de Sede y Google Maps -->
+            <div class="flex flex-col items-center md:items-end text-center md:text-right space-y-2">
+                <p class="text-sm">SEDE CENTRAL</p>
+                <p class="text-sm">RÍO TERCERO, CÓRDOBA</p>
+                <p class="text-sm">ARGENTINA</p>
+                <a href="https://maps.app.goo.gl/bxDaZKWeMkC3tbhc9?g_st=ipc" target="_blank" class="text-white hover:text-black transition duration-300">
+                    <i class="fas fa-map-marker-alt text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE CEYFE-ONLINE -->
+    <a href="https://ceyfevirtual.com.ar/" target="_blank" class="ceyfe-online-button">
+        Ceyfe-Online
+    </a>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <div class="fixed bottom-8 right-8 z-50 group whatsapp-button-container transition-opacity duration-300 pointer-events-auto">
+        <a href="https://wa.me/543571663903?text=Hola%20CEYFE%20"
+           target="_blank"
+           class="bg-green-500 text-white w-16 h-16 rounded-full shadow-lg
+                  hover:bg-[#d70201] transition duration-300 ease-in-out transform hover:scale-110
+                  flex items-center justify-center"
+           aria-label="Contactar por WhatsApp">
+            <i class="fab fa-whatsapp text-3xl"></i>
+        </a>
+        <span class="absolute right-full bottom-0 mr-4 p-2 text-sm bg-gray-800 text-white rounded-lg whitespace-nowrap
+                     opacity-0 invisible transition-opacity duration-300
+                     group-hover:opacity-100 group-hover:visible">
+            Somos Ceyfe, ¿en qué podemos ayudarte?
+        </span>
+    </div>
+
+    <!-- Modal de Descripción de la Carrera -->
+    <div id="carrera-modal" class="carrera-modal-overlay">
+        <div class="carrera-modal-content">
+            <button class="carrera-modal-close-btn" id="close-carrera-modal-btn"><i class="fas fa-times"></i></button>
+            <h4 id="modal-carrera-title"></h4>
+            <div id="modal-carrera-description"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- START: Hamburger Menu Logic ---
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+
+            if (hamburgerBtn && mobileMenu && closeMenuBtn) {
+                hamburgerBtn.addEventListener('click', () => { mobileMenu.classList.add('open'); });
+                closeMenuBtn.addEventListener('click', () => { mobileMenu.classList.remove('open'); });
+            }
+            // --- END: Hamburger Menu Logic ---
+
+            // --- START: Parallax Logic ---
+            const parallaxSections = document.querySelectorAll('.parallax-section');
+            window.addEventListener('scroll', function() {
+                let scrollPosition = window.pageYOffset;
+                parallaxSections.forEach(section => {
+                    section.style.backgroundPositionY = (scrollPosition * 0.4) + 'px';
+                });
+            });
+            // --- END: Parallax Logic ---
+
+            // --- START: WhatsApp Button Logic ---
+            const whatsappButtonContainer = document.querySelector('.whatsapp-button-container');
+            const footer = document.querySelector('footer');
+            if (whatsappButtonContainer && footer) {
+                window.addEventListener('scroll', function() {
+                    const buttonRect = whatsappButtonContainer.getBoundingClientRect();
+                    const footerRect = footer.getBoundingClientRect();
+                    if (buttonRect.bottom >= footerRect.top && buttonRect.top < window.innerHeight) {
+                        whatsappButtonContainer.style.opacity = 0;
+                        whatsappButtonContainer.style.pointerEvents = 'none';
+                    } else {
+                        whatsappButtonContainer.style.opacity = 1;
+                        whatsappButtonContainer.style.pointerEvents = 'auto';
+                    }
+                });
+            }
+            // --- END: WhatsApp Button Logic ---
+
+            // --- START: Back Button Logic ---
+            const backButton = document.getElementById('back-button');
+            if (backButton) {
+                backButton.addEventListener('click', () => {
+                    window.history.back();
+                });
+            }
+            // --- END: Back Button Logic ---
+
+            // --- START: Carreras Page Specific Logic (Accordions & Modal) ---
+            const mainCarrerasGradoTitle = document.getElementById('main-carreras-grado-title');
+            const carrerasGradoList = document.getElementById('carreras-grado-list');
+            const mainCarrerasPregradoTitle = document.getElementById('main-carreras-pregrado-title');
+            const carrerasPregradoList = document.getElementById('carreras-pregrado-list');
+            const mainCarrerasCccTitle = document.getElementById('main-carreras-ccc-title');
+            const carrerasCccList = document.getElementById('carreras-ccc-list');
+
+            const carreraCards = document.querySelectorAll('.carrera-card');
+            const carreraModal = document.getElementById('carrera-modal');
+            const closeCarreraModalBtn = document.getElementById('close-carrera-modal-btn');
+            const modalCarreraTitle = document.getElementById('modal-carrera-title');
+            const modalCarreraDescription = document.getElementById('modal-carrera-description');
+
+            const carrerasData = {
+                abogacia: { title: "Abogacía", description: `<p>...</p>` },
+                contadorpublico: { title: "Contador Público", description: `<p>...</p>` },
+                // ... (all other career data from your original code) ...
+                 abogacia: {
+                    title: "Abogacía",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Prestar servicios profesionales a la sociedad y para la sociedad. Ver al derecho como una herramienta para la convivencia humana y a la justicia como el destino normal del derecho. Reciclar sus conocimientos, enriquecer sus experiencias, acrecentar la profundidad de sus pensamientos y acumular enseñanza de sus errores y dificultades. Ser celoso auxiliar de la justicia con una incondicionada indignación y desprecio por la injusticia, la corrupción y la mentira. Tener profundo conocimiento de la ley, la doctrina, la jurisprudencia y los procedimientos, garantizando a la sociedad el imperio del derecho.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 5 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> Resol. - 2021-3594-APN ME</p>
+                    `
+                },
+                contadorpublico: {
+                    title: "Contador Público",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> El contador público egresará con una sólida formación en contabilidad, costos, impuestos, auditoría y gestión de organizaciones. Además, tendrá competencias para actuar como perito en el ámbito judicial. Puede ejercer su profesión de forma independiente o en relación de dependencia en organizaciones privadas y del sector público.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 264/99.</p>
+                    `
+                },
+                economia: {
+                    title: "Licenciatura en Economía",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Aplicar los conceptos e instrumentos analíticos y empíricos para una adecuada comprensión de la economía moderna. Interpretar el funcionamiento de la economía en sus distintos niveles de agregación tanto en el ámbito público como privado para asesorar en la toma de decisiones de índole económica y para diseñar políticas y orientar al desarrollo económico sustentable. Analizar y explicar los aspectos económicos de los fenómenos sociales. Integrar equipos de trabajos multidisciplinarios para el análisis, solución y seguimiento de problemas complejos.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 1321/18</p>
+                    `
+                },
+                administracionagropecuaria: {
+                    title: "Licenciatura en Administración Agropecuaria",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> El licenciado en Administración Agropecuaria será un profesional con conocimientos y capacidades gerenciales para la toma de decisiones relativas a la producción y comercialización de productos agropecuarios en los mercados nacionales e internacionales. También podrá desarrollar negocios agro- empresariales con una visión estratégica que le permita prever los cambios del entorno, asumir riesgos razonables y aprovechar las oportunidades.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 2256/20</p>
+                    `
+                },
+                administracionempresas: {
+                    title: "Licenciatura en Administración de Empresas",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> El licenciado en Administración de Empresas será un profesional preparado para ejercer la administración en las áreas funcionales de las empresas y demás organizaciones públicas y privadas con una visión estratégica, conformando equipos de trabajo con actitud emprendedora y un sentido de responsabilidad social.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 109/17</p>
+                    `
+                },
+                comercializacion: {
+                    title: "Licenciatura en Comercialización",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> El licenciado en Comercialización será un profesional con las competencias para diseñar y desarrollar estrategias y acciones comerciales, analizando los fenómenos del consumo con la finalidad de posicionar a la organización en los mercados nacionales e internacionales a través de herramientas innovadoras del marketing digital.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 362/21</p>
+                    `
+                },
+                higieneyseguridad: {
+                    title: "Licenciatura en Higiene y Seguridad en el Trabajo",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Diseñar, implementar y liderar Programas de Gestión para la Prevención y Protección de los Riesgos derivados de la actividad del ser humano en ámbitos laborales, focalizados en la integridad de la persona, y en el cuidado de los recursos materiales y ambientales que le rodean. Contribuir mediante modernas herramientas de gestión, a la mejora del desempeño y comportamiento seguro de los componentes de una organización. Emitir juicios de valor fundados, por medio de Certificación Profesional, en aspectos inherentes a la Higiene y Seguridad en el Trabajo. Analizar, evaluar y controlar situaciones en las que existan contaminantes químicos, biológicos, físicos y ergonómicos en ambientes laborales. Diseñar e implementar programas de capacitación a todos los estamentos de una organización, en materia de concientización para la prevención y protección de riesgos laborales. Caracterizar puestos de trabajo en función de los riesgos laborales. Elaborar normas y especificaciones técnicas, referidas a Higiene y Seguridad en el Trabajo, respecto de la metodología de trabajo y para la utilización y comercio de máquinas, herramientas, equipos e instrumentos de empleo en la industria de todo tipo. Alcanzar la capacidad de anticiparse al hecho derivado del ambiente laboral y competente para prevenir, reducir, aislar y proteger la vida humana.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 432/2022</p>
+                    `
+                },
+                escribania: {
+                    title: "Escribanía",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Confeccionar y autorizar instrumentos públicos que documenten actos, negocios jurídicos y hechos. Asesorar en materia notarial e instrumental con la formulación en su caso de dictámenes orales y escritos. Redactar documentos privados. Confeccionar y realizar el estudio de títulos dominales inmobiliarios. Efectuar tramitaciones ante organismos nacionales, provinciales, y municipales, incluso las vinculadas con la inscripción de los documentos notariales en los registros públicos. Ejercer las demás funciones que la ley le atribuya.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años y medio</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 892/2020</p>
+                    `
+                },
+                cienciadedatos: {
+                    title: "Licenciatura en Ciencia de Datos",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Colaborar en proyectos de relevamiento de problemas del mundo real, a partir de aplicaciones referentes a las Ciencias de Datos. Integrar equipos de trabajo para el relevamiento y análisis de los procesos funcionales de una organización con la finalidad de establecer proyectos de diseño aplicados a la Ciencia de Datos. Asistir en los estudios técnico-económicos de factibilidad y/o referentes a la configuración y dimensionamiento del almacenamiento y uso de datos. Desempeñar tareas de asesoramiento en el establecimiento de metodologías y métricas de procesamiento de datos orientadas a la seguridad de los macro datos. Colaborar en tareas de auditoría de los sistemas de procesamiento de datos. Colaborar en tareas de investigación científica básica y aplicada en temas de Ciencias de Datos.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 455/21</p>
+                    `
+                },
+                comerciointernacional: {
+                    title: "Licenciatura en Comercio Internacional",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Participar en el ámbito público y privado en empresas de comercio exterior, bancos, logística y organismos internacionales. Realizar estudios de mercado para optimizar importaciones y exportaciones. Diseñar procesos logísticos, definir condiciones eficientes de transporte y gestionar riesgos comerciales. Analizar la economía global, normativas e instituciones que influyen en el comercio internacional. Evaluar riesgos financieros y comerciales para orientar contrataciones internacionales. Actuar como perito en comercio internacional en el ámbito judicial.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 2022-3322-APN-ME</p>
+                    `
+                },
+                negociosdigitales: {
+                    title: "Licenciatura en Administración de Negocios Digitales",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Promueve la innovación tecnológica dentro y fuera de la organización incorporando a la cultura digital para lograr una mayor competitividad. Diseña y desarrolla negocios aplicando la tecnología y metodologías de trabajo innovadoras. Desarrolla estrategias para la integración de la tecnología en todas las áreas de la organización con la innovación en la gestión de sistemas y procesos administrativos internos. Lidera equipos interdisciplinarios para transformar organizaciones de la mano de la tecnología siendo un mediador entre las personas responsables de los negocios con los perfiles técnicos que se desempeñan en la organización.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 3793/21</p>
+                    `
+                },
+                criminologia: {
+                    title: "Licenciatura en Criminología",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Será analítico, reflexivo y crítico, permitiéndole de esta manera, poder indagar mediante la utilización de técnicas de investigación criminológica, los procesos del comportamiento antisocial, la delincuencia y sus efectos, sea a nivel local nacional, regional e inclusive internacional, tanto en el sector público como el privado, a través del desarrollo de programas para la seguridad pública y ciudadana.En tal sentido, asumirá de manera proactiva e interdisciplinariamente, el desafío de responder ética y competitivamente a las necesidades de la sociedad, respetando su cultura e identidad. Procurará la promoción de nuevas y eficaces estrategias preventivas para la reinserción social y la reducción de la criminalidad, para lograr una sociedad pacífica, justa y segura, dando participación a los estrados judiciales.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Rectoral N.º:</strong> 277/2.024</p>
+                    `
+                },
+                gestionenergia: {
+                    title: "Licenciatura en Gestión Eficiente de la Energía",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> El licenciado en Gestión Eficiente de la Energía será un profesional dotado de habilidades técnicas, de gestión y creatividad, con capacidad para brindar propuestas y soluciones innovadoras de eficiencia energética en diferentes sectores y sistemas socio-económicos y preparado para asesorar y colaborar en forma transversal con especialistas de distintas disciplinas y diferentes actores sociales.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 566/21</p>
+                    `
+                },
+                recursoshumanos: {
+                    title: "Licenciatura Recursos Humanos",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Formular políticas para la administración de recursos humanos en el marco de la planificación estratégica organizaciones. Planificar, dirigir y evaluar programas de selección, desarrollo y capacitación del personal, como así también diseñar y aplicar sistemas de evaluación de desempeño. Elaborar y administrar sistemas de remuneraciones. Coordinar las relaciones laborales internas y externas de una organización. Asesorar integralmente a empresas e instituciones en el área de Recursos Humanos.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 340/17</p>
+                    `
+                },
+                relacionesinternacionales: {
+                    title: "Licenciatura en Relaciones Internacionales",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Analizar y asesorar sobre política exterior, relaciones internacionales y factores económicos y políticos. Evaluar la inserción de Argentina en el escenario internacional y el impacto de la integración regional. Fomentar competencias multiculturales y multilingües. Investigar especializaciones regionales y fenómenos transfronterizos. Ejercer funciones diplomáticas y consulares, así como liderar en organismos internacionales y empresas multinacionales.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 176/96</p>
+                    `
+                },
+                relacionespublicas: {
+                    title: "Licenciatura en Relaciones Públicas e Institucionales",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> El egresado de esta carrera será un profesional competente y creativo para interrelacionar a una organización con sus diversos públicos, desarrollar estrategias y programas de comunicación y otras acciones tendientes a favorecer y mejorar la imagen institucional. Planificar, desarrollar y evaluar acciones para la optimización de la imagen de las organizaciones y las relaciones de éstas con sus públicos. Seleccionar y adecuar mensajes y medios de comunicación en función de los objetivos institucionales y de sus públicos. Organizar reuniones especiales, encuentros y jornadas de trabajo, campañas integrales y acciones comunitarias. Brindar asesoramiento en ceremonial y protocolo.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 1105/18</p>
+                    `
+                },
+                turismo: {
+                    title: "Licenciatura en Turismo",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> El/la Licenciado/a en Turismo es un profesional comprometido con la sociedad desde una postura integral, ética y crítica. Se destaca por su capacidad para diseñar y dirigir organizaciones del sector público y privado al servicio de las comunidades receptoras y de los visitantes y se desempeña competentemente en la formulación de planes de desarrollo y ordenamiento turísticos desde una perspectiva innovadora y sostenible; a la vez que realiza estudios e investigaciones científicas en su temática específica y posee habilidades de comunicación efectiva y un correcto dominio del idioma inglés como segunda lengua.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 152/24</p>
+                    `
+                },
+                profesoradouniversitario: {
+                    title: "Profesorado Universitario para Profesionales (CCC)",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> El graduado será un profesional capaz de insertarse en organizaciones educativas de gestión pública y/o privada, planificando, desarrollando y evaluando programas y proyectos institucionales mediante el desarrollo de competencias pedagógicas - didácticas - disciplinares. Profesional que sustentará su desempeño desde una visión humanística con actitudes éticas y aptitudes responsables.</p>
+                        <p class="mb-2"><strong>Requisitos de admisión:</strong></p>
+                        <ul class="list-disc ml-5 mb-2">
+                            <li>Poseer título de nivel superior de cuatro años de duración como mínimo y no menor a 2600 horas.</li>
+                            <li>Poseer título de técnico superior de dos años de duración como mínimo y no menor a 1400 horas, encontrarse en ejercicio de la docencia y poseer dos años de antigüedad docente como mínimo.</li>
+                        </ul>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 4 semestres</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 659/21</p>
+                    `
+                },
+                administracionuniversidades: {
+                    title: "Licenciatura en Administración y Gestión de las Universidades (CCC)",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Capacidad para realizar diagnósticos y proponer soluciones a los problemas complejos de la organización universitaria. Actitud proactiva en lo referente a la actualización y tendencias de la administración para el posicionamiento de la institución universitaria en los nuevos escenarios nacionales e internacionales que demandan profesionales. Disposición para organizar y conducir equipos de trabajo para la coordinación de las tareas administrativas.</p>
+                        <p class="mb-2"><strong>Requisitos de admisión:</strong> Poseer el título de Técnico en Gestión y Administración Universitaria o equivalente expedido por Universidad Nacional o Privada, cuyo plan de estudios tenga una duración mínima de dos años y medio, y con una carga mínima de 1.600 (mil seiscientas) horas.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 2 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 1539/22</p>
+                    `
+                },
+                "criminologia-ccc": {
+                    title: "Licenciatura en Criminología (CCC)",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> El licenciado en Criminología tendrá un perfil analítico, reflexivo y crítico que le permitirá indagar usando técnicas criminológicas y actuar en los procesos del comportamiento antisocial, la delincuencia y sus efectos, sea a nivel local nacional, regional e inclusive internacional, tanto en el sector público como el privado, a través del desarrollo de programas para la seguridad pública y ciudadana. Procurará la promoción de nuevas y eficaces estrategias preventivas para la reinserción social y la reducción de la criminalidad, para lograr una sociedad pacífica, justa y segura, dando participación a los estrados judiciales.</p>
+                        <p class="mb-2"><strong>Requisitos de admisión:</strong> Poseer título obtenido en el país de Tecnicatura Superior en Criminología o equivalente, otorgado por universidades o institutos de formación de las fuerzas policiales, de seguridad o del servicio penitenciario, de dos años de duración o más y con una carga horaria de 1200 horas reloj como mínimo.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 2 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 977/20.</p>
+                    `
+                },
+                entrenamientodeportivo: {
+                    title: "Licenciatura en Entrenamiento Deportivo (CCC)",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Participar en la programación, diseño, gestión y evaluación de proyectos de investigación de carácter interdisciplinario en donde se integre el entrenamiento deportivo. Asesorar e intervenir en la programación y gestión de planes y proyectos institucionales relacionados con el entrenamiento deportivo en ámbitos formales y no formales. Proyectar, diseñar, evaluar y ejecutar programas de capacitación que integren el entrenamiento deportivo.</p>
+                        <p class="mb-2"><strong>Requisitos de admisión:</strong> Poseer títulos de profesor en Educación Física, licenciados en Educación Física y otras carreras afines, otorgados por instituciones de nivel superior universitario con reconocimiento oficial y cuyos planes de estudio cuenten con una carga horaria mínima de 2600 horas y al menos 4 años de duración.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 18 meses</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 3522/2021.</p>
+                    `
+                },
+                lenguajesexpresivos: {
+                    title: "Licenciatura en Lenguajes Expresivos (CCC)",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Proyectar, diseñar, construir y evaluar programas de capacitación referidos a los lenguajes expresivos como un aspecto fundamental y transversal a tener en cuenta en el ámbito de educación formal y no formal. Participar en equipos interdisciplinarios responsables de la elaboración, dirección, ejecución y evaluación de planes, programas y proyectos en el área de los lenguajes expresivos.</p>
+                        <p class="mb-2"><strong>Requisitos de admisión:</strong> Podrán ingresar a la carrera todas las personas que posean títulos de profesor en Educación Física (nivel superior universitario y no universitario), licenciados en Educación Física y otras carreras afines, otorgados por instituciones de nivel superior universitario con reconocimiento oficial y cuyos planes de estudio cuenten con una carga horaria mínima de 2600 horas y al menos 4 años de duración.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 18 meses</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 3437/2021.</p>
+                    `
+                },
+                "seguridad-ccc": {
+                    title: "Licenciatura en Seguridad (CCC)",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Planificar, implementar y evaluar sistemas de control preventivo. Investigar accidentes y enfermedades profesionales, proponiendo medidas correctivas. Controlar y evaluar equipos de protección personal y colectiva. Programar y gestionar medidas de seguridad en ámbitos administrativos, bancarios y transporte de bienes. Desarrollar estrategias de prevención en emergencias y catástrofes. Participar en programas de capacitación en seguridad.</p>
+                        <p class="mb-2"><strong>Requisitos de admisión:</strong> Podrán ingresar al ciclo de complementación quienes posean el título de Técnico Superior en Seguridad Pública o de una tecnicatura superior equivalente, otorgado por universidades o institutos de formación de las fuerzas policiales, de seguridad o del servicio penitenciario, de 2 años de duración o más y con una carga horaria de 1200 horas reloj como mínimo.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 2 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 1414/2013.</p>
+                    `
+                },
+                corredorinmobiliario: {
+                    title: "Corredor Inmobiliario y Martillero Público",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Actuar en el gerenciamiento, administración y gestión integral de la actividad inmobiliaria. Operar, asesorar e interpretar en la gestión de créditos para operaciones inmobiliarias, compra – venta de hacienda, bienes muebles y otro tipo de objetos susceptibles de tener valor. Realizar tasaciones o subastas para organismos públicos y privados. Actuar como auxiliar de justicia en la ejecución de sentencias de remates y gestionar las exigencias legales de inscripción de dominio, gravámenes, certificaciones registrales y todo otro requisito establecido por la legislación.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 2 años y medio</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 813/18</p>
+                    `
+                },
+                procuracion: {
+                    title: "Procuración",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Auxiliar en la gestión de los procesos actuando como apoderado de alguna parte ante los Tribunales, realizando en su nombre todas las gestiones y trámites que pueden cumplir legalmente en el ejercicio de esta clase de representación, con asistencia letrada en los casos requeridos por la normativa. Auxiliar en causas judiciales y expedientes administrativos, conforme a la normativa procesal vigente en cada jurisdicción, con asistencia letrada en los casos requeridos por ley. Solicitar los informes de reparticiones públicas para los cuales contará con habilitación de conformidad con la ley procesal. Asistir a los abogados en la promoción del respeto a la dignidad y derechos fundamentales de las personas, promoviendo la paz social y el bien común político.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 3 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 891/2020</p>
+                    `
+                },
+                tecnicaturahigieneyseguridad: {
+                    title: "Tecnicatura Universitaria en Higiene y Seguridad en el Trabajo",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Colaborar en la gestión y cumplimiento de la Ley Nacional de Higiene y Seguridad en el Trabajo, incluyendo la identificación, evaluación y control de riesgos laborales. Participar en la implementación de programas de prevención y protección, asegurando la integridad psicofísica de los trabajadores y la mejora continua de los recursos ambientales y materiales. Evaluar y controlar contaminantes en entornos laborales y desarrollar programas de capacitación en prevención de riesgos. Verificar condiciones de seguridad en los puestos de trabajo y contribuir a la elaboración de normas técnicas para el uso y comercio de equipos industriales. Anticiparse a situaciones de riesgo para prevenir, reducir y proteger la vida humana en el ámbito laboral.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 2 años y 5 meses</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 2820/2022</p>
+                    `
+                },
+                guiaturismo: {
+                    title: "Guía Universitario en Turismo",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> El Guía Universitario/a de Turismo es un profesional comprometido con la sociedad desde una postura integral, ética y crítica. Se destaca por su amplio conocimiento de los atractivos y servicios del destino y se desempeña competentemente en funciones de recepción, asistencia, información y conducción de visitantes; coordinación de programas turísticos y animación sociocultural de comunidades receptoras; a la vez que posee habilidades de comunicación efectiva y un correcto dominio del idioma inglés como segunda lengua.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 2 años y medio</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 891/2024</p>
+                    `
+                },
+                gestionbancos: {
+                    title: "Tecnicatura Universitaria en Gestión de Bancos, Empresas Financieras y de Seguros",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Operar procesos administrativos para la gestión de transacciones financieras y de seguros. Participar en planes y proyectos del sector, comercializar productos y asesorar según las necesidades del cliente. Apoyar en el análisis de información para la toma de decisiones estratégicas con herramientas digitales. Diagnosticar problemas y proponer soluciones en áreas funcionales, además de seleccionar tecnologías para optimizar procedimientos administrativos.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 3 años</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 1618/23</p>
+                    `
+                },
+                gestioncalidad: {
+                    title: "Tecnicatura Universitaria en Gestión de Calidad",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Apoyar en el diseño, planificación e implementación de sistemas de gestión de calidad según objetivos organizacionales. Ejecutar procesos conforme a normas internas y externas, asegurando su certificación y mantenimiento. Optimizar operaciones para mejorar la eficiencia. Verificar el cumplimiento de requisitos normativos y operativos. Participar en auditorías internas y estudios de impacto. Capacitar al personal para adaptarse a nuevas tecnologías y mejorar su desempeño. Colaborar con todos los niveles de la organización en tareas relacionadas.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 2 años y medio</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 319</p>
+                    `
+                },
+                operacionesmineras: {
+                    title: "Tecnicatura en Operaciones Mineras e Industriales",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Seleccionar, operar y mantener los equipos establecidos para los procesos industriales del sector, velando por el cumplimiento de los procedimientos, buenas prácticas y políticas relacionadas a la actividad minera. Colaborar en la elaboración de planes de mantenimiento. Aportar al Departamento de Recursos Humanos en cuestiones de manejo de personal. Identificar y seleccionar máquinas de uso pesado requeridas en el sector. Efectuar el mantenimiento preventivo y correctivo de componentes de equipos. Identificar riesgos presentes durante el proceso productivo como así también administrativo.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 2 años y medio</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> RESOL-2023-1737-APN-ME.</p>
+                    `
+                },
+                eventosceremonial: {
+                    title: "Tecnicatura Universitaria en Organización y Dirección de Eventos y Ceremonial",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Planifica, coordina y dirige eventos con distintos objetivos comunicacionales, fomentando el trabajo en equipo. Aplica normas de ceremonial y protocolo para potenciar cada evento como herramienta institucional. Desarrolla creatividad e innovación en contenidos y experiencias. Negocia con proveedores, patrocinadores y otros actores para optimizar recursos y costos. Mantiene una actitud responsable y ética que favorece la integración social.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 2 años y medio</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 27/2023</p>
+                    `
+                },
+                secretariadoejecutivo: {
+                    title: "Tecnicatura Universitaria en Secretariado Ejecutivo",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> El técnico en Secretariado Ejecutivo poseerá las habilidades necesarias para la planeación, desarrollo y control de las actividades inherentes al funcionamiento de la oficina, aplicando métodos y estrategias innovadoras y asistiendo la gestión administrativa de los niveles directivos de cualquier organización pública o privada.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 2 años y medio</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 545/2023</p>
+                    `
+                },
+                seguridadinformatica: {
+                    title: "Tecnicatura Universitaria en Seguridad Informática",
+                    description: `
+                        <p class="mb-2"><strong>Perfil del egresado:</strong> Actitud analítica y crítica para observar y resolver problemas de la seguridad informática, aún en ambientes de alta incertidumbre. Adaptabilidad a cualquier tipo de organización o situación. Capacidad de rigurosa reflexión para enfrentar los cambios. Hábito para trabajar en equipo interdisciplinarios. El técnico será capaz de atender los requerimientos informáticos que se generen en las empresas o instituciones en las que trabaje y siempre bajo la supervisión del profesional informático responsable del área TIC.</p>
+                        <p class="mb-2"><strong>Modalidad:</strong> Distancia</p>
+                        <p class="mb-2"><strong>Duración:</strong> 2 años y medio</p>
+                        <p><strong>Resolución Ministerial N.º:</strong> 2239/20</p>
+                    `
+                }
+            };
+
+            mainCarrerasGradoTitle.addEventListener('click', () => {
+                carrerasGradoList.classList.toggle('hidden');
+                mainCarrerasGradoTitle.classList.toggle('open');
+            });
+
+            mainCarrerasPregradoTitle.addEventListener('click', () => {
+                carrerasPregradoList.classList.toggle('hidden');
+                mainCarrerasPregradoTitle.classList.toggle('open');
+            });
+
+            mainCarrerasCccTitle.addEventListener('click', () => {
+                carrerasCccList.classList.toggle('hidden');
+                mainCarrerasCccTitle.classList.toggle('open');
+            });
+
+            carreraCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const carreraId = card.dataset.carreraId;
+                    const carrera = carrerasData[carreraId];
+                    if (carrera) {
+                        modalCarreraTitle.textContent = carrera.title;
+                        modalCarreraDescription.innerHTML = carrera.description;
+                        carreraModal.classList.add('open');
+                    }
+                });
+            });
+
+            closeCarreraModalBtn.addEventListener('click', () => {
+                carreraModal.classList.remove('open');
+            });
+
+            carreraModal.addEventListener('click', (event) => {
+                if (event.target === carreraModal) {
+                    carreraModal.classList.remove('open');
+                }
+            });
+            // --- END: Carreras Page Specific Logic ---
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,791 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEYFE - Sedes</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo blanco sin fondo.png">
+    <!-- Incluir Tailwind CSS desde CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importar la fuente Montserrat desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Incluir Font Awesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Definición de la fuente "Boven 1 Regular" */
+        @font-face {
+            font-family: 'Boven 1 Regular';
+            src: url('fonts/Boven1-Regular.woff2') format('woff2'),
+                 url('fonts/Boven1-Regular.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Estilos base para las secciones Parallax */
+        .parallax-section {
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 50vh; /* Altura ajustada para subpáginas */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            background-attachment: fixed;
+        }
+
+        /* Capa oscura sobre las imágenes/videos para mejor legibilidad del texto */
+        .parallax-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        /* Contenido dentro de la sección Parallax (texto) */
+        .parallax-section .content {
+            position: relative;
+            z-index: 2;
+            padding: 1rem;
+        }
+
+        /* Imágenes de fondo específicas */
+        #sedes-hero { /* Nuevo ID para el fondo de sedes */
+            background-image: url('sedenew.jpg'); /* Actualizado con el último content ID */
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            /* Filtro removido */
+        }
+        /* Clase CSS para aplicar la fuente Montserrat */
+        .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Nueva clase para aplicar la fuente Boven 1 Regular */
+        .font-boven {
+            font-family: 'Boven 1 Regular', sans-serif;
+        }
+
+        /* Estilos para el menú de hamburguesa */
+        #mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%; /* Inicialmente fuera de la pantalla */
+            width: 75%; /* Ancho del menú desplegado */
+            height: 100%;
+            background-color: #d70201; /* Fondo rojo del header */
+            transition: right 0.3s ease-in-out;
+            z-index: 60; /* Por encima del header fijo */
+            display: flex;
+            flex-direction: column;
+            padding-top: 4rem; /* Espacio para el logo en el header */
+            box-shadow: -4px 0 10px rgba(0,0,0,0.3);
+        }
+
+        #mobile-menu.open {
+            right: 0; /* Deslizar hacia la pantalla */
+        }
+
+        #mobile-menu ul {
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        #mobile-menu ul li {
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        #mobile-menu ul li a {
+            display: block;
+            padding: 0.5rem 1rem;
+            font-size: 1.25rem; /* text-xl */
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.2); /* Separador */
+        }
+
+        #mobile-menu ul li:last-child a {
+            border-bottom: none;
+        }
+
+        #mobile-menu .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 70;
+        }
+
+        /* Estilos para el botón de volver */
+        #back-button {
+            position: fixed;
+            bottom: 1.5rem; /* Posicionar desde abajo */
+            left: 1.5rem;
+            background-color: rgba(0, 0, 0, 0.3); /* Fondo sutil */
+            color: white;
+            width: 44px; /* Tamaño del botón */
+            height: 44px;
+            border-radius: 9999px; /* Redondo */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem; /* Tamaño del ícono */
+            cursor: pointer;
+            z-index: 55; /* Por encima del footer, pero debajo del menú móvil */
+            transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        #back-button:hover {
+            background-color: rgba(0, 0, 0, 0.5);
+            transform: scale(1.05);
+        }
+        /* Estilos para las tarjetas de sede */
+        .sede-card {
+            background-color: #f9fafb; /* bg-gray-50 */
+            padding: 1.5rem; /* p-6 */
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); /* shadow */
+            cursor: pointer; /* Indicar que es clickeable */
+        }
+        .sede-card h4 {
+            font-weight: bold; /* font-bold */
+            font-size: 1.5rem; /* text-2xl */
+            color: #9ca3af; /* Color gris claro por defecto (text-gray-400) */
+            margin-bottom: 0.5rem; /* mb-2 */
+            transition: color 0.3s ease-in-out; /* Transición suave para el cambio de color */
+        }
+        .sede-card h4:hover,
+        .sede-card h4:active {
+            color: #d70201; /* Color rojo al pasar el mouse o hacer clic */
+        }
+        .sede-card p {
+            font-size: 1.125rem; /* text-lg */
+            color: #4b5563; /* text-gray-700 */
+            line-height: 1.625; /* leading-relaxed */
+        }
+        .sede-card .contact-info {
+            margin-top: 0.5rem; /* mt-2 */
+        }
+        .sede-card a {
+            display: inline-block; /* inline-block */
+            margin-top: 1rem; /* mt-4 */
+            color: #3b82f6; /* text-blue-600 */
+            text-decoration: none; /* no underline by default */
+        }
+        .sede-card a:hover {
+            text-decoration: underline; /* underline on hover */
+        }
+
+        /* Estilos para el título del hero section de Sedes */
+        #sedes-hero .content h2 {
+            transition: color 0.3s ease-in-out; /* Transición suave para el cambio de color */
+        }
+
+        #sedes-hero .content h2:hover,
+        #sedes-hero .content h2:active {
+            color: #d70201; /* Color rojo al pasar el mouse o hacer clic */
+        }
+
+        /* Estilos para el modal de descripción de la sede */
+        .sede-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7); /* Fondo oscuro semi-transparente */
+            display: flex;
+            justify-content: flex-end; /* Alinea el contenido a la derecha */
+            align-items: flex-start; /* Alinea el contenido arriba */
+            z-index: 100; /* Por encima de todo */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+
+        .sede-modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sede-modal-content {
+            background-color: white;
+            width: 90%; /* Ancho en móviles */
+            max-width: 500px; /* Ancho máximo en escritorio */
+            height: 100%; /* Ocupa toda la altura */
+            transform: translateX(100%); /* Inicialmente fuera de la pantalla a la derecha */
+            transition: transform 0.3s ease-in-out;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            overflow-y: auto; /* Permite scroll si el contenido es largo */
+        }
+
+        .sede-modal-overlay.open .sede-modal-content {
+            transform: translateX(0); /* Se desliza hacia la pantalla */
+        }
+
+        .sede-modal-content h4 {
+            color: #d70201; /* Título de la sede en rojo */
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .sede-modal-content p {
+            color: #737883; /* Texto gris oscuro */
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .sede-modal-content p strong {
+            color: #5d6470; /* Color más oscuro para strong */
+        }
+
+        .sede-modal-close-btn {
+            position: sticky; /* Sticky para que el botón de cierre se quede visible al hacer scroll */
+            top: 1rem;
+            left: 1rem;
+            background: none;
+            border: none;
+            color: #d70201; /* Color rojo para el ícono de cierre */
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 101; /* Por encima del contenido del modal */
+            padding: 0.5rem;
+        }
+        
+        /* Estilos para el nuevo botón flotante Ceyfe-Online */
+        .ceyfe-online-button {
+            position: fixed;
+            top: 100px; /* Debajo del header */
+            right: 1rem; /* 16px desde la derecha */
+            z-index: 40; /* Debajo del header (z-50) pero encima de otro contenido */
+            background-color: #d70201; /* Mismo color rojo del header */
+            color: white;
+            padding: 0.5rem 1rem; /* 8px vertical, 16px horizontal */
+            border-radius: 0.5rem; /* Bordes redondeados */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
+        }
+
+        .ceyfe-online-button:hover {
+            transform: scale(1.05);
+            background-color: #b80000; /* Un rojo un poco más oscuro al pasar el mouse */
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen font-sans antialiased">
+    <!-- Header (idéntico en todas las páginas) -->
+    <header class="fixed top-0 w-full z-50 bg-[#d70201] p-4 shadow-lg text-center">
+        <div class="container mx-auto flex items-center justify-between md:flex-row">
+            <img src="logo blanco sin fondo.png" alt="CEYFE Logo" class="h-16 w-auto">
+            
+            <!-- Botón de hamburguesa para móviles -->
+            <button id="hamburger-btn" class="text-white text-3xl md:hidden focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Navegación para escritorio -->
+            <nav class="hidden md:flex">
+                <ul class="flex space-x-6 text-lg">
+                    <li><a href="index.html" class="transition duration-300 text-white hover:text-black">INICIO</a></li>
+                    <li><a href="institucional.html" class="transition duration-300 text-white hover:text-black">INSTITUCIONAL</a></li>
+                    <li><a href="carreras.html" class="transition duration-300 text-white hover:text-black">CARRERAS</a></li>
+                    <li><a href="cursos.html" class="transition duration-300 text-white hover:text-black">CURSOS</a></li>
+                    <li><a href="sedes.html" class="transition duration-300 text-white hover:text-black">SEDES</a></li>
+                    <li><a href="nosotros.html" class="transition duration-300 text-white hover:text-black">NOSOTROS</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Menú de hamburguesa (oculto por defecto en escritorio) -->
+    <div id="mobile-menu" class="md:hidden">
+        <button class="close-btn" id="close-menu-btn"><i class="fas fa-times"></i></button>
+        <nav>
+            <ul>
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="institucional.html">INSTITUCIONAL</a></li>
+                <li><a href="carreras.html">CARRERAS</a></li>
+                <li><a href="cursos.html">CURSOS</a></li>
+                <li><a href="sedes.html">SEDES</a></li>
+                <li><a href="nosotros.html">NOSOTROS</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content (Contenido específico para Sedes) -->
+    <main class="flex-grow pt-20"> <!-- pt-20 para compensar el header fijo -->
+        <!-- Botón de volver - POSICIONADO ABAJO -->
+        <button id="back-button" aria-label="Volver a la página anterior">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+
+        <section id="sedes-hero" class="parallax-section">
+            <div class="content">
+                <h2 class="text-5xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Nuestras Sedes</h2>
+                <p class="text-xl md:text-2xl max-w-3xl mx-auto drop-shadow-md">Encuentra la sede más cercana a ti.</p>
+            </div>
+        </section>
+
+        <section class="bg-white p-12 md:p-16 rounded-lg shadow-xl mb-8 container mx-auto mt-8">
+            <h3 class="text-4xl font-bold text-gray-800 mb-6 text-center">Ubicaciones</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-lg text-gray-700 leading-relaxed">
+                <!-- Sede: SEDE CENTRAL - RÍO TERCERO (Movida al principio) -->
+                <div class="sede-card" data-sede-id="sedecentral">
+                    <h4>SEDE CENTRAL - RÍO TERCERO</h4>
+                </div>
+                <!-- Sede: BELL VILLE -->
+                <div class="sede-card" data-sede-id="bellville">
+                    <h4>BELL VILLE</h4>
+                </div>
+                <!-- Sede: BUENOS AIRES -->
+                <div class="sede-card" data-sede-id="buenosaires">
+                    <h4>BUENOS AIRES</h4>
+                </div>
+                <!-- Sede: CAMILO ALDAO -->
+                <div class="sede-card" data-sede-id="camiloaldao">
+                    <h4>CAMILO ALDAO</h4>
+                </div>
+                <!-- Sede: CATAMARCA -->
+                <div class="sede-card" data-sede-id="catamarca">
+                    <h4>CATAMARCA</h4>
+                </div>
+                <!-- Sede: CORDOBA CAPITAL -->
+                <div class="sede-card" data-sede-id="cordobacapital">
+                    <h4>CORDOBA CAPITAL</h4>
+                </div>
+                <!-- Sede: COMODORO RIVADAVIA -->
+                <div class="sede-card" data-sede-id="comodororivadavia">
+                    <h4>COMODORO RIVADAVIA</h4>
+                </div>
+                <!-- Sede: CRUZ DEL EJE -->
+                <div class="sede-card" data-sede-id="cruzdereje">
+                    <h4>CRUZ DEL EJE</h4>
+                </div>
+                <!-- Sede: DEAN FUNES -->
+                <div class="sede-card" data-sede-id="deanfunes">
+                    <h4>DEAN FUNES</h4>
+                </div>
+                <!-- Sede: ESQUEL -->
+                <div class="sede-card" data-sede-id="esquel">
+                    <h4>ESQUEL</h4>
+                </div>
+                <!-- Sede: LA FALDA -->
+                <div class="sede-card" data-sede-id="lafada">
+                    <h4>LA FALDA</h4>
+                </div>
+                <!-- Sede: LA PAMPA -->
+                <div class="sede-card" data-sede-id="lapampa">
+                    <h4>LA PAMPA</h4>
+                </div>
+                <!-- Sede: LA RIOJA -->
+                <div class="sede-card" data-sede-id="larioja">
+                    <h4>LA RIOJA</h4>
+                </div>
+                <!-- Sede: NORTE (SALTA-TUCUMAN-JUJUY) -->
+                <div class="sede-card" data-sede-id="norte">
+                    <h4>NORTE (SALTA-TUCUMAN-JUJUY)</h4>
+                </div>
+                <!-- Sede: RÍO CUARTO -->
+                <div class="sede-card" data-sede-id="riocuarto">
+                    <h4>RÍO CUARTO</h4>
+                </div>
+                <!-- Sede: RÍO TERCERO (Originalmente aquí, ahora se usa 'sedecentral' arriba) -->
+                <!-- <div class="sede-card" data-sede-id="riotercero">
+                    <h4>RÍO TERCERO</h4>
+                </div> -->
+                <!-- Sede: SAN FRANCISCO -->
+                <div class="sede-card" data-sede-id="sanfrancisco">
+                    <h4>SAN FRANCISCO</h4>
+                </div>
+                <!-- Sede: SAN JUAN -->
+                <div class="sede-card" data-sede-id="sanjuan">
+                    <h4>SAN JUAN</h4>
+                </div>
+                <!-- Sede: TASLASIERRA -->
+                <div class="sede-card" data-sede-id="taslasierra">
+                    <h4>TASLASIERRA</h4>
+                </div>
+                <!-- Sede: TRELEW -->
+                <div class="sede-card" data-sede-id="trelew">
+                    <h4>TRELEW</h4>
+                </div>
+                <!-- Sede: VILLA CARLOS PAZ -->
+                <div class="sede-card" data-sede-id="villacarlospaz">
+                    <h4>VILLA CARLOS PAZ</h4>
+                </div>
+                <!-- Sede: VILLA MARÍA -->
+                <div class="sede-card" data-sede-id="villamaria">
+                    <h4>VILLA MARÍA</h4>
+                </div>
+                <!-- Sede: CHILE -->
+                <div class="sede-card" data-sede-id="chile">
+                    <h4>CHILE</h4>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (idéntico) -->
+    <footer class="bg-[#d70201] text-white py-8 shadow-inner">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between">
+            <!-- Sección Izquierda: Redes Sociales y Correo -->
+            <div class="flex flex-col items-center md:items-start mb-4 md:mb-0">
+                <h4 class="text-xs font-light uppercase tracking-wider mb-2">Siguenos y Contactanos</h4>
+                <div class="flex flex-row items-center space-x-4">
+                    <a href="https://www.instagram.com/ceyfesederiotercero?igsh=MXduOG5pd3FvNTQwMw==" target="_blank" aria-label="Instagram de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="https://www.facebook.com/share/1SRPnYc8SS/?mibextid=wwXIfr" target="_blank" aria-label="Facebook de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fab fa-facebook-f text-2xl"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@institucionalesceyfe" target="_blank" aria-label="YouTube de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fab fa-youtube text-2xl"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@ceyfe_ok" target="_blank" aria-label="TikTok de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fab fa-tiktok text-2xl"></i>
+                    </a>
+                    <a href="mailto:info@ceyfe.com.ar" aria-label="Correo electrónico de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sección Central: Logo del Header y Copyright -->
+            <div class="flex flex-col items-center mb-4 md:mb-0">
+                <img src="logo blanco sin fondo.png" alt="CEYFE Logo Footer" class="h-16 w-auto mx-auto mb-2">
+                <p class="text-sm text-center">&copy; 2025 CEYFE. Todos los derechos reservados.</p>
+            </div>
+
+            <!-- Sección Derecha: Información de Sede y Google Maps -->
+            <div class="flex flex-col items-center md:items-end text-center md:text-right space-y-2">
+                <p class="text-sm">SEDE CENTRAL</p>
+                <p class="text-sm">RÍO TERCERO, CÓRDOBA</p>
+                <p class="text-sm">ARGENTINA</p>
+                <a href="https://maps.app.goo.gl/bxDaZKWeMkC3tbhc9?g_st=ipc" target="_blank" class="text-white hover:text-black transition duration-300">
+                    <i class="fas fa-map-marker-alt text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- BOTÓN FLOTANTE DE CEYFE-ONLINE -->
+    <a href="https://ceyfevirtual.com.ar/" target="_blank" class="ceyfe-online-button">
+        Ceyfe-Online
+    </a>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <div class="fixed bottom-8 right-8 z-50 group whatsapp-button-container transition-opacity duration-300 pointer-events-auto">
+        <a href="https://wa.me/543571663903?text=Hola%20CEYFE%20"
+           target="_blank"
+           class="bg-green-500 text-white w-16 h-16 rounded-full shadow-lg
+                  hover:bg-[#d70201] transition duration-300 ease-in-out transform hover:scale-110
+                  flex items-center justify-center"
+           aria-label="Contactar por WhatsApp">
+            <i class="fab fa-whatsapp text-3xl"></i>
+        </a>
+        <span class="absolute right-full bottom-0 mr-4 p-2 text-sm bg-gray-800 text-white rounded-lg whitespace-nowrap
+                     opacity-0 invisible transition-opacity duration-300
+                     group-hover:opacity-100 group-hover:visible">
+            Somos Ceyfe, ¿en qué podemos ayudarte?
+        </span>
+    </div>
+
+    <!-- Modal de Descripción de la Sede - NUEVO -->
+    <div id="sede-modal" class="sede-modal-overlay">
+        <div class="sede-modal-content">
+            <button class="sede-modal-close-btn" id="close-sede-modal-btn"><i class="fas fa-times"></i></button>
+            <h4 id="modal-sede-title"></h4>
+            <div id="modal-sede-description"></div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica del menú de hamburguesa (se aplica a todas las páginas)
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileNavLinks = mobileMenu.querySelectorAll('ul li a');
+
+            if (hamburgerBtn && mobileMenu && closeMenuBtn) {
+                hamburgerBtn.addEventListener('click', () => {
+                    mobileMenu.classList.add('open');
+                });
+
+                closeMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                });
+
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.remove('open'); // Cierra el menú al hacer clic en un enlace
+                    });
+                });
+            }
+
+            // Lógica de parallax (se aplica a todas las páginas)
+            const parallaxSections = document.querySelectorAll('.parallax-section');
+            window.addEventListener('scroll', function() {
+                let scrollPosition = window.pageYOffset;
+                parallaxSections.forEach(section => {
+                    section.style.backgroundPositionY = (scrollPosition * 0.4) + 'px';
+                });
+            });
+
+            // Lógica del botón de WhatsApp (solo si existe en la página)
+            const whatsappButtonContainer = document.querySelector('.whatsapp-button-container');
+            const footer = document.querySelector('footer');
+            if (whatsappButtonContainer && footer) {
+                window.addEventListener('scroll', function() {
+                    const buttonRect = whatsappButtonContainer.getBoundingClientRect();
+                    const footerRect = footer.getBoundingClientRect();
+                    if (buttonRect.bottom >= footerRect.top && buttonRect.top < window.innerHeight) {
+                        whatsappButtonContainer.style.opacity = 0;
+                        whatsappButtonContainer.style.pointerEvents = 'none';
+                    } else {
+                        whatsappButtonContainer.style.opacity = 1;
+                        whatsappButtonContainer.style.pointerEvents = 'auto';
+                    }
+                });
+            }
+        });
+
+        // Lógica del botón de volver (específico para subpáginas)
+        document.addEventListener('DOMContentLoaded', function() {
+            const backButton = document.getElementById('back-button');
+            if (backButton) {
+                backButton.addEventListener('click', () => {
+                    window.history.back();
+                });
+            }
+
+            // Datos de las sedes (simulando una base de datos)
+            const sedesData = {
+                sedecentral: { // Changed key to sedecentral to match the HTML data-sede-id
+                    title: "SEDE CENTRAL - RÍO TERCERO",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3571313016" target="_blank" class="text-blue-600 hover:underline">3571313016</a></p>
+                        <p class="mb-2"><strong>Dirección:</strong> J. Magnasco 358- Río Tercero</p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:info@ceyfe.com.ar" class="text-blue-600 hover:underline">info@ceyfe.com.ar</a></p>
+                    `
+                },
+                bellville: {
+                    title: "BELL VILLE",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3537335893" target="_blank" class="text-blue-600 hover:underline">3537335893</a></p>
+                        <p class="mb-2"><strong>Dirección:</strong> Tucuman 213</p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:gaeinstituto@gmail.com" class="text-blue-600 hover:underline">gaeinstituto@gmail.com</a></p>
+                    `
+                },
+                buenosaires: {
+                    title: "BUENOS AIRES",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/1137986063" target="_blank" class="text-blue-600 hover:underline">1137986063</a></p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:ceyfecaba@gmail.com" class="text-blue-600 hover:underline">ceyfecaba@gmail.com</a></p>
+                    `
+                },
+                camiloaldao: {
+                    title: "CAMILO ALDAO",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3472625977" target="_blank" class="text-blue-600 hover:underline">3472625977</a></p>
+                        <p class="mb-2"><strong>Dirección:</strong> CEOSCA (cooperativa de Electricidad) - Bv. Jose Maria Aldao 1404</p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:gutierrez_z@hotmail.com" class="text-blue-600 hover:underline">gutierrez_z@hotmail.com</a></p>
+                    `
+                },
+                catamarca: {
+                    title: "CATAMARCA",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3834947968" target="_blank" class="text-blue-600 hover:underline">3834947968</a></p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:ceyfecatamarca@gmail.com" class="text-blue-600 hover:underline">ceyfecatamarca@gmail.com</a></p>
+                    `
+                },
+                cordobacapital: {
+                    title: "CORDOBA CAPITAL",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3517381412" target="_blank" class="text-blue-600 hover:underline">3517381412</a></p>
+                        <p class="mb-2"><strong>Dirección:</strong> Dean Funes 448</p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:ceyfecordoba@gmail.com" class="text-blue-600 hover:underline">ceyfecordoba@gmail.com</a></p>
+                    `
+                },
+                comodororivadavia: {
+                    title: "COMODORO RIVADAVIA",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/2974169736" target="_blank" class="text-blue-600 hover:underline">2974169736</a></p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:ceyfetw@gmail.com" class="text-blue-600 hover:underline">ceyfetw@gmail.com</a></p>
+                    `
+                },
+                cruzdereje: {
+                    title: "CRUZ DEL EJE",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3549552705" target="_blank" class="text-blue-600 hover:underline">3549552705</a></p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:ceyfecreje@gmail.com" class="text-blue-600 hover:underline">ceyfecreje@gmail.com</a></p>
+                    `
+                },
+                deanfunes: {
+                    title: "DEAN FUNES",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3521526623" target="_blank" class="text-blue-600 hover:underline">3521526623</a></p>
+                        <p class="mb-2"><strong>Dirección:</strong> Sarmiento 102 - Local 3</p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:vsuccar@ceyfe.com.ar" class="text-blue-600 hover:underline">vsuccar@ceyfe.com.ar</a></p>
+                    `
+                },
+                esquel: {
+                    title: "ESQUEL",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/2945653481" target="_blank" class="text-blue-600 hover:underline">2945653481</a></p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:ceyfesedeesquel@gmail.com" class="text-blue-600 hover:underline">ceyfesedeesquel@gmail.com</a></p>
+                    `
+                },
+                lafada: {
+                    title: "LA FALDA",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3548567782" target="_blank" class="text-blue-600 hover:underline">3548567782</a></p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:lgonzalez@ceyfe.com.ar" class="text-blue-600 hover:underline">lgonzalez@ceyfe.com.ar</a></p>
+                    `
+                },
+                lapampa: {
+                    title: "LA PAMPA",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3571663903" target="_blank" class="text-blue-600 hover:underline">3571663903</a></p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:lapampa.ceyfe@gmail.com" class="text-blue-600 hover:underline">lapampa.ceyfe@gmail.com</a></p>
+                    `
+                },
+                larioja: {
+                    title: "LA RIOJA",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3804675481" target="_blank" class="text-blue-600 hover:underline">3804675481</a></p>
+                        <p class="mb-2"><strong>Dirección:</strong> Instituto Superior Albert Einstein - Einstein y Tajamar</p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:mcordoba@ceyfe.com.ar" class="text-blue-600 hover:underline">mcordoba@ceyfe.com.ar</a></p>
+                    `
+                },
+                norte: {
+                    title: "NORTE (SALTA-TUCUMAN-JUJUY)",
+                    description: `
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:ceyfetucuman@gmail.com" class="text-blue-600 hover:underline">ceyfetucuman@gmail.com</a></p>
+                    `
+                },
+                riocuarto: {
+                    title: "RÍO CUARTO",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3586005960" target="_blank" class="text-blue-600 hover:underline">3586005960</a></p>
+                        <p class="mb-2"><strong>Dirección:</strong> Alberdi 662</p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:ceyferiocuarto@gmail.com" class="text-blue-600 hover:underline">ceyferiocuarto@gmail.com</a></p>
+                    `
+                },
+                riotercero: { // This key is no longer used for the main Rio Tercero entry, but kept for data integrity if needed elsewhere.
+                    title: "RÍO TERCERO",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3571663903" target="_blank" class="text-blue-600 hover:underline">3571663903</a></p>
+                        <p class="mb-2"><strong>Dirección:</strong> J. Magnasco 358</p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:camilaceyfe@gmail.com" class="text-blue-600 hover:underline">camilaceyfe@gmail.com</a></p>
+                    `
+                },
+                sanfrancisco: {
+                    title: "SAN FRANCISCO",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3564592309" target="_blank" class="text-blue-600 hover:underline">3564592309</a></p>
+                        <p class="mb-2"><strong>Dirección:</strong> Bv. 9 de Julio 2505 PB Local 2</p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:scervetto@ceyfe.com.ar" class="text-blue-600 hover:underline">scervetto@ceyfe.com.ar</a></p>
+                    `
+                },
+                sanjuan: {
+                    title: "SAN JUAN",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/2645486696" target="_blank" class="text-blue-600 hover:underline">2645486696</a></p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:ceyfesanjuan@gmail.com" class="text-blue-600 hover:underline">ceyfesanjuan@gmail.com</a></p>
+                    `
+                },
+                taslasierra: {
+                    title: "TASLASIERRA",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3515749099" target="_blank" class="text-blue-600 hover:underline">3515749099</a></p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:licnancyangulo@hotmail.com" class="text-blue-600 hover:underline">licnancyangulo@hotmail.com</a></p>
+                    `
+                },
+                trelew: {
+                    title: "TRELEW",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/2804019487" target="_blank" class="text-blue-600 hover:underline">2804019487</a></p>
+                        <p class="mb-2"><strong>Dirección:</strong> 9 de Julio Nº 585 - 1º piso - Oficina 5</p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:ceyfetw@gmail.com" class="text-blue-600 hover:underline">ceyfetw@gmail.com</a></p>
+                    `
+                },
+                villacarlospaz: {
+                    title: "VILLA CARLOS PAZ",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3515577342" target="_blank" class="text-blue-600 hover:underline">3515577342</a></p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:ceyfecarlospaz@gmail.com" class="text-blue-600 hover:underline">ceyfecarlospaz@gmail.com</a></p>
+                    `
+                },
+                villamaria: {
+                    title: "VILLA MARÍA",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> <a href="https://wa.me/3534208820" target="_blank" class="text-blue-600 hover:underline">3534208820</a></p>
+                        <p class="mb-2"><strong>Dirección:</strong> San Juan 1467</p>
+                        <p class="mb-2"><strong>Mail:</strong> <a href="mailto:vacosta@ceyfe.com.ar" class="text-blue-600 hover:underline">vacosta@ceyfe.com.ar</a></p>
+                    `
+                },
+                chile: {
+                    title: "CHILE",
+                    description: `
+                        <p class="mb-2"><strong>Teléfono:</strong> No disponible</p>
+                        <p class="mb-2"><strong>Dirección:</strong> No disponible</p>
+                        <p class="mb-2"><strong>Mail:</strong> No disponible</p>
+                    `
+                }
+            };
+
+            const sedeCards = document.querySelectorAll('.sede-card');
+            const sedeModal = document.getElementById('sede-modal');
+            const closeModalBtn = document.getElementById('close-sede-modal-btn');
+            const modalSedeTitle = document.getElementById('modal-sede-title');
+            const modalSedeDescription = document.getElementById('modal-sede-description');
+
+            sedeCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const sedeId = card.dataset.sedeId;
+                    const sede = sedesData[sedeId];
+
+                    if (sede) {
+                        modalSedeTitle.textContent = sede.title;
+                        modalSedeDescription.innerHTML = sede.description;
+                        sedeModal.classList.add('open');
+                    }
+                });
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                sedeModal.classList.remove('open');
+            });
+
+            // Cerrar modal haciendo clic fuera del contenido
+            sedeModal.addEventListener('click', (event) => {
+                if (event.target === sedeModal) {
+                    sedeModal.classList.remove('open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

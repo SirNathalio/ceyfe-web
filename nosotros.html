@@ -1,0 +1,426 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEYFE - Nosotros</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo blanco sin fondo.png">
+    <!-- Incluir Tailwind CSS desde CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importar la fuente Montserrat desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Incluir Font Awesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Definición de la fuente "Boven 1 Regular" */
+        @font-face {
+            font-family: 'Boven 1 Regular';
+            src: url('fonts/Boven1-Regular.woff2') format('woff2'),
+                 url('fonts/Boven1-Regular.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Estilos base para las secciones Parallax */
+        .parallax-section {
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 50vh; /* Altura ajustada para subpáginas */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            background-attachment: fixed; /* Asegura el efecto parallax */
+        }
+
+        /* Capa oscura sobre las imágenes/videos para mejor legibilidad del texto */
+        .parallax-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        /* Contenido dentro de la sección Parallax (texto) */
+        .parallax-section .content {
+            position: relative;
+            z-index: 2;
+            padding: 1rem;
+        }
+
+        /* Imágenes de fondo específicas */
+        #nosotros-hero {
+            background-image: url('nosotros.png'); /* CAMBIO: Nueva imagen de fondo, corregido a .png */
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+        /* Clase CSS para aplicar la fuente Montserrat */
+        .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Nueva clase para aplicar la fuente Boven 1 Regular */
+        .font-boven {
+            font-family: 'Boven 1 Regular', sans-serif;
+        }
+
+        /* Estilos para el menú de hamburguesa */
+        #mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%; /* Inicialmente fuera de la pantalla */
+            width: 75%; /* Ancho del menú desplegado */
+            height: 100%;
+            background-color: #d70201; /* Fondo rojo del header */
+            transition: right 0.3s ease-in-out;
+            z-index: 60; /* Por encima del header fijo */
+            display: flex;
+            flex-direction: column;
+            padding-top: 4rem; /* Espacio para el logo en el header */
+            box-shadow: -4px 0 10px rgba(0,0,0,0.3);
+        }
+
+        #mobile-menu.open {
+            right: 0; /* Deslizar hacia la pantalla */
+        }
+
+        #mobile-menu ul {
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        #mobile-menu ul li {
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        #mobile-menu ul li a {
+            display: block;
+            padding: 0.5rem 1rem;
+            font-size: 1.25rem; /* text-xl */
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.2); /* Separador */
+        }
+
+        #mobile-menu ul li:last-child a {
+            border-bottom: none;
+        }
+
+        #mobile-menu .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 70;
+        }
+
+        /* Estilos para el botón de volver */
+        #back-button {
+            position: fixed;
+            bottom: 1.5rem; /* Posicionar desde abajo */
+            left: 1.5rem;
+            background-color: rgba(0, 0, 0, 0.3); /* Fondo sutil */
+            color: white;
+            width: 44px; /* Tamaño del botón */
+            height: 44px;
+            border-radius: 9999px; /* Redondo */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem; /* Tamaño del ícono */
+            cursor: pointer;
+            z-index: 55; /* Por encima del footer, pero debajo del menú móvil */
+            transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        #back-button:hover {
+            background-color: rgba(0, 0, 0, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Nuevo estilo para aplicar el filtro rojo sutil a las imágenes de perfil */
+        .subtle-red-filter {
+            filter: grayscale(100%) sepia(100%) hue-rotate(330deg) saturate(200%); /* Convierte a sepia y luego a tono rojo */
+            opacity: 0.6; /* Ajusta la opacidad para la sutileza */
+            transition: filter 0.3s ease-in-out, opacity 0.3s ease-in-out; /* Transición para el filtro */
+        }
+
+        .subtle-red-filter:hover {
+            opacity: 1; /* Se vuelve completamente opaca al pasar el mouse */
+            filter: none; /* Elimina el filtro al pasar el mouse */
+        }
+
+        /* Estilos para el título del hero section */
+        #nosotros-hero .content h2 {
+            transition: color 0.3s ease-in-out; /* Transición suave para el cambio de color */
+        }
+
+        #nosotros-hero .content h2:hover,
+        #nosotros-hero .content h2:active {
+            color: #d70201; /* Color rojo al pasar el mouse o hacer clic */
+        }
+        
+        /* Estilos para el nuevo botón flotante Ceyfe-Online */
+        .ceyfe-online-button {
+            position: fixed;
+            top: 100px; /* Debajo del header */
+            right: 1rem; /* 16px desde la derecha */
+            z-index: 40; /* Debajo del header (z-50) pero encima de otro contenido */
+            background-color: #d70201; /* Mismo color rojo del header */
+            color: white;
+            padding: 0.5rem 1rem; /* 8px vertical, 16px horizontal */
+            border-radius: 0.5rem; /* Bordes redondeados */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
+        }
+
+        .ceyfe-online-button:hover {
+            transform: scale(1.05);
+            background-color: #b80000; /* Un rojo un poco más oscuro al pasar el mouse */
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen font-sans antialiased">
+    <!-- Header (idéntico en todas las páginas) -->
+    <header class="fixed top-0 w-full z-50 bg-[#d70201] p-4 shadow-lg text-center">
+        <div class="container mx-auto flex items-center justify-between md:flex-row">
+            <img src="logo blanco sin fondo.png" alt="CEYFE Logo" class="h-16 w-auto">
+            
+            <!-- Botón de hamburguesa para móviles -->
+            <button id="hamburger-btn" class="text-white text-3xl md:hidden focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Navegación para escritorio -->
+            <nav class="hidden md:flex">
+                <ul class="flex space-x-6 text-lg">
+                    <li><a href="index.html" class="transition duration-300 text-white hover:text-black">INICIO</a></li>
+                    <li><a href="institucional.html" class="transition duration-300 text-white hover:text-black">INSTITUCIONAL</a></li>
+                    <li><a href="carreras.html" class="transition duration-300 text-white hover:text-black">CARRERAS</a></li>
+                    <li><a href="cursos.html" class="transition duration-300 text-white hover:text-black">CURSOS</a></li>
+                    <li><a href="sedes.html" class="transition duration-300 text-white hover:text-black">SEDES</a></li>
+                    <li><a href="nosotros.html" class="transition duration-300 text-white hover:text-black">NOSOTROS</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Menú de hamburguesa (oculto por defecto en escritorio) -->
+    <div id="mobile-menu" class="md:hidden">
+        <button class="close-btn" id="close-menu-btn"><i class="fas fa-times"></i></button>
+        <nav>
+            <ul>
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="institucional.html">INSTITUCIONAL</a></li>
+                <li><a href="carreras.html">CARRERAS</a></li>
+                <li><a href="cursos.html">CURSOS</a></li>
+                <li><a href="sedes.html">SEDES</a></li>
+                <li><a href="nosotros.html">NOSOTROS</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content (Contenido específico para Nosotros) -->
+    <main class="flex-grow pt-20"> <!-- pt-20 para compensar el header fijo -->
+        <!-- Botón de volver - POSICIONADO ABAJO -->
+        <button id="back-button" aria-label="Volver a la página anterior">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+
+        <section id="nosotros-hero" class="parallax-section">
+            <div class="content">
+                <h2 class="text-5xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Conoce a Nuestro Equipo</h2>
+                <p class="text-xl md:text-2xl max-w-3xl mx-auto drop-shadow-md">Expertos dedicados a tu formación y crecimiento.</p>
+            </div>
+        </section>
+
+        <section class="bg-white p-12 md:p-16 rounded-lg shadow-xl mb-8 container mx-auto mt-8">
+            <h3 class="text-4xl font-bold text-gray-800 mb-6 text-center">Filosofía y Equipo</h3>
+            <p class="text-lg text-gray-700 leading-relaxed mb-8">En CEYFE, creemos que el factor humano es clave para el éxito. Nuestro equipo está compuesto por profesionales apasionados, con amplia experiencia en sus campos, y comprometidos con la enseñanza y el acompañamiento de cada estudiante.</p>
+
+            <div class="space-y-8">
+                <!-- Top Row: 2 members, centered -->
+                <div class="flex justify-center flex-wrap gap-8">
+                    <!-- Miembro del Equipo 1 -->
+                    <div class="w-full md:w-2/5 lg:w-1/3 text-center bg-gray-50 p-6 rounded-lg shadow">
+                        <img src="WhatsApp Image 2025-07-08 at 11.31.33.jpeg" alt="Foto de Directora Norma Demo" class="rounded-full mx-auto mb-4 w-32 h-32 object-cover subtle-red-filter">
+                        <h4 class="font-bold text-2xl text-gray-800 mb-1">Directora: Norma Demo</h4>
+                    </div>
+                    
+                    <!-- Miembro del Equipo 2 -->
+                    <div class="w-full md:w-2/5 lg:w-1/3 text-center bg-gray-50 p-6 rounded-lg shadow">
+                        <img src="WhatsApp Image 2025-07-08 at 11.31.50.jpeg" alt="Foto de Vicedirectora Julia Pages" class="rounded-full mx-auto mb-4 w-32 h-32 object-cover subtle-red-filter">
+                        <h4 class="font-bold text-2xl text-gray-800 mb-1">Vicedirectora: Julia Pages</h4>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: 3 members -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Miembro del Equipo 3 -->
+                    <div class="text-center bg-gray-50 p-6 rounded-lg shadow">
+                        <img src="WhatsApp Image 2025-07-08 at 11.32.16.jpeg" alt="Foto de Directora de Asuntos Institucionales y Comunicación Micaela Miniotti" class="rounded-full mx-auto mb-4 w-32 h-32 object-cover subtle-red-filter">
+                        <h4 class="font-bold text-xl text-gray-800 mb-1">Directora de Asuntos Institucionales y Comunicación: Micaela Miniotti</h4>
+                    </div>
+                    <!-- Miembro del Equipo 4 -->
+                    <div class="text-center bg-gray-50 p-6 rounded-lg shadow">
+                        <img src="WhatsApp Image 2025-07-08 at 11.32.32.jpeg" alt="Foto de Directora de Cursos Vanesa Calcaterra" class="rounded-full mx-auto mb-4 w-32 h-32 object-cover subtle-red-filter">
+                        <h4 class="font-bold text-xl text-gray-800 mb-1">Directora de Cursos: Vanesa Calcaterra</h4>
+                    </div>
+                    <!-- Miembro del Equipo 5 -->
+                    <div class="text-center bg-gray-50 p-6 rounded-lg shadow">
+                        <img src="WhatsApp Image 2025-07-08 at 11.33.14.jpeg" alt="Foto de Directora Área Contable Mara Rubio" class="rounded-full mx-auto mb-4 w-32 h-32 object-cover subtle-red-filter">
+                        <h4 class="font-bold text-xl text-gray-800 mb-1">Directora Área Contable: Mara Rubio</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (idéntico) -->
+    <footer class="bg-[#d70201] text-white py-8 shadow-inner">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between">
+            <!-- Sección Izquierda: Redes Sociales y Correo -->
+            <div class="flex flex-col items-center md:items-start mb-4 md:mb-0">
+                <h4 class="text-xs font-light uppercase tracking-wider mb-2">Siguenos y Contactanos</h4>
+                <div class="flex flex-row items-center space-x-4">
+                    <a href="https://www.instagram.com/ceyfesederiotercero?igsh=MXduOG5pd3FvNTQwMw==" target="_blank" aria-label="Instagram de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="https://www.facebook.com/share/1SRPnYc8SS/?mibextid=wwXIfr" target="_blank" aria-label="Facebook de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fab fa-facebook-f text-2xl"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@institucionalesceyfe" target="_blank" aria-label="YouTube de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fab fa-youtube text-2xl"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@ceyfe_ok" target="_blank" aria-label="TikTok de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fab fa-tiktok text-2xl"></i>
+                    </a>
+                    <a href="mailto:info@ceyfe.com.ar" aria-label="Correo electrónico de CEYFE" class="text-white hover:text-black transition duration-300">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sección Central: Logo del Header y Copyright -->
+            <div class="flex flex-col items-center mb-4 md:mb-0">
+                <img src="logo blanco sin fondo.png" alt="CEYFE Logo Footer" class="h-16 w-auto mx-auto mb-2">
+                <p class="text-sm text-center">&copy; 2025 CEYFE. Todos los derechos reservados.</p>
+            </div>
+
+            <!-- Sección Derecha: Información de Sede y Google Maps -->
+            <div class="flex flex-col items-center md:items-end text-center md:text-right space-y-2">
+                <p class="text-sm">SEDE CENTRAL</p>
+                <p class="text-sm">RÍO TERCERO, CÓRDOBA</p>
+                <p class="text-sm">ARGENTINA</p>
+                <a href="https://maps.app.goo.gl/bxDaZKWeMkC3tbhc9?g_st=ipc" target="_blank" class="text-white hover:text-black transition duration-300">
+                    <i class="fas fa-map-marker-alt text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- BOTÓN FLOTANTE DE CEYFE-ONLINE -->
+    <a href="https://ceyfevirtual.com.ar/" target="_blank" class="ceyfe-online-button">
+        Ceyfe-Online
+    </a>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <div class="fixed bottom-8 right-8 z-50 group whatsapp-button-container transition-opacity duration-300 pointer-events-auto">
+        <a href="https://wa.me/543571663903?text=Hola%20CEYFE%20"
+           target="_blank"
+           class="bg-green-500 text-white w-16 h-16 rounded-full shadow-lg
+                  hover:bg-[#d70201] transition duration-300 ease-in-out transform hover:scale-110
+                  flex items-center justify-center"
+           aria-label="Contactar por WhatsApp">
+            <i class="fab fa-whatsapp text-3xl"></i>
+        </a>
+        <span class="absolute right-full bottom-0 mr-4 p-2 text-sm bg-gray-800 text-white rounded-lg whitespace-nowrap
+                     opacity-0 invisible transition-opacity duration-300
+                     group-hover:opacity-100 group-hover:visible">
+            Somos Ceyfe, ¿en qué podemos ayudarte?
+        </span>
+    </div>
+
+    <script>
+        // Lógica del menú de hamburguesa (se aplica a todas las páginas)
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileNavLinks = mobileMenu.querySelectorAll('ul li a');
+
+            if (hamburgerBtn && mobileMenu && closeMenuBtn) {
+                hamburgerBtn.addEventListener('click', () => {
+                    mobileMenu.classList.add('open');
+                });
+
+                closeMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                });
+
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.remove('open'); // Cierra el menú al hacer clic en un enlace
+                    });
+                });
+            }
+
+            // Lógica de parallax (se aplica a todas las páginas)
+            const parallaxSections = document.querySelectorAll('.parallax-section');
+            window.addEventListener('scroll', function() {
+                let scrollPosition = window.pageYOffset;
+                parallaxSections.forEach(section => {
+                    section.style.backgroundPositionY = (scrollPosition * 0.4) + 'px';
+                });
+            });
+
+            // Lógica del botón de WhatsApp (solo si existe en la página)
+            const whatsappButtonContainer = document.querySelector('.whatsapp-button-container');
+            const footer = document.querySelector('footer');
+            if (whatsappButtonContainer && footer) {
+                window.addEventListener('scroll', function() {
+                    const buttonRect = whatsappButtonContainer.getBoundingClientRect();
+                    const footerRect = footer.getBoundingClientRect();
+                    if (buttonRect.bottom >= footerRect.top && buttonRect.top < window.innerHeight) {
+                        whatsappButtonContainer.style.opacity = 0;
+                        whatsappButtonContainer.style.pointerEvents = 'none';
+                    } else {
+                        whatsappButtonContainer.style.opacity = 1;
+                        whatsappButtonContainer.style.pointerEvents = 'auto';
+                    }
+                });
+            }
+        });
+
+        // Lógica del botón de volver (específico para subpáginas)
+        document.addEventListener('DOMContentLoaded', function() {
+            const backButton = document.getElementById('back-button');
+            if (backButton) {
+                backButton.addEventListener('click', () => {
+                    window.history.back();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
